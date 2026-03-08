@@ -1,12 +1,24 @@
-#HistorianBotStarter Code
-ColdWarEnd = 1989
+from flask import Flask, render_template, request
 
-#Greets user
-print("Hello! I'm Historian Bot!")
-userName = input("What is your name? \n")
-print ("Nice to meet you " + userName)
+app = Flask(__name__)
 
-#Recoint year of breach
-todaysYear = input("What year is it?\n")
-timePassed = int(todaysYear) - ColdWarEnd
-print("Wow! That means it has been " + str(timePassed) + " uears since the end of the Cold War through the fall of the Berlin Wall")
+# Your original logic variable
+COLD_WAR_END = 1989
+
+@app.route("/", methods=["GET", "POST"])
+def main_page():
+    message = ""
+    if request.method == "POST":
+        # Get data from the HTML form
+        name = request.form.get("userName")
+        year = request.form.get("todaysYear")
+        
+        # Perform your math
+        time_passed = int(year) - COLD_WAR_END
+        message = f"Greetings {name}! It has been {time_passed} years since 1989."
+
+    # This LINKS the Python data to the HTML template
+    return render_template("index.html", result=message)
+
+if __name__ == "__main__":
+    app.run(debug=True)
